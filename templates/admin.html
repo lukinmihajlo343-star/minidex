@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Admin — Minidex{% endblock %}
+{% block content %}
+<section class="admin-layout">
+  <div class="admin-form">
+    <h1>Dodaj proizvod</h1>
+    <form action="{{ url_for('add_product') }}" method="post" enctype="multipart/form-data">
+      <label>Naziv<input name="name" required></label>
+      <label>Opis<textarea name="description" rows="4" required></label>
+      <label>Cena (RSD)<input name="price" type="number" min="0" step="0.01" required></label>
+      <label>Slika (galerija ili kamera)
+        <input name="image" type="file" accept="image/*,.png,.jpg,.jpeg,.webp" capture="environment" required>
+      </label>
+      <button type="submit" class="order-button">Dodaj proizvod</button>
+    </form>
+  </div>
+  <div class="admin-products">
+    <h1>Proizvodi</h1>
+    {% for product in products %}
+    <article class="admin-product">
+      <img src="{{ url_for('static', filename='uploads/' + product.image) }}" alt="{{ product.name }}">
+      <div>
+        <strong>{{ product.name }}</strong>
+        <span>{{ "%.2f"|format(product.price) }} RSD</span>
+      </div>
+      <form action="{{ url_for('delete_product', product_id=product.id) }}" method="post"
+            onsubmit="return confirm('Obrisati ovaj proizvod?')">
+        <button type="submit" class="delete-button">Obriši</button>
+      </form>
+    </article>
+    {% else %}
+    <p>Nema proizvoda.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

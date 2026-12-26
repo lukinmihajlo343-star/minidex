@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">IZABERI • PORUČI • PRIJAVI</p>
+    <h1>Vaša sledeća<br>omiljena porudžbina</h1>
+  </div>
+</section>
+<section class="catalog">
+  {% for product in products %}
+  <article class="product-card">
+    <a class="product-image" href="{{ url_for('product', product_id=product.id) }}">
+      <img src="{{ url_for('static', filename='uploads/' + product.image) }}" alt="{{ product.name }}">
+    </a>
+    <div class="product-info">
+      <div>
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+      </div>
+      <strong>{{ "%.2f"|format(product.price) }} RSD</strong>
+      <a class="order-button" href="{{ url_for('product', product_id=product.id) }}">Poruči</a>
+    </div>
+  </article>
+  {% else %}
+  <div class="empty">
+    <h2>Još nema proizvoda</h2>
+    <p>Vlasnik može dodati proizvode u admin panelu.</p>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

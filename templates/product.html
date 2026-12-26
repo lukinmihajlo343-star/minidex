@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — Minidex{% endblock %}
+{% block content %}
+<section class="product-detail">
+  <img src="{{ url_for('static', filename='uploads/' + product.image) }}" alt="{{ product.name }}">
+  <div class="detail-panel">
+    <h1>{{ product.name }}</h1>
+    <strong class="price">{{ "%.2f"|format(product.price) }} RSD</strong>
+    <p>{{ product.description }}</p>
+    <form action="{{ url_for('order', product_id=product.id) }}" method="post" class="order-form">
+      <h2>Podaci za porudžbinu</h2>
+      <label>Ime i prezime<input name="name" required autocomplete="name"></label>
+      <label>Gmail/e-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label>Telefon<input name="phone" type="tel" required autocomplete="tel" placeholder="06x xxx xxxx"></label>
+      <div class="address-grid">
+        <label>Grad<input name="city" required autocomplete="address-level2"></label>
+        <label>Ulica<input name="street" required autocomplete="address-line1"></label>
+        <label>Broj kuće/stana<input name="house" required></label>
+      </div>
+      <button type="submit" class="order-button">Poruči preko Vibera</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
