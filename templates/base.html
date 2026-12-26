@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191a">
   <title>{% block title %}Minidex{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310191a'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-size='42' fill='%23f4f0e7' font-family='Georgia'%3EM%3C/text%3E%3Ccircle cx='50' cy='47' r='5' fill='%23ed7044'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="{{ url_for('index') }}" aria-label="Minidex početna">
-      <span class="brand-mark">M</span>
-      <span>MINIDEX</span>
+      <span>minidex</span><b>.</b>
     </a>
-    <nav>
+    <nav aria-label="Glavna navigacija">
       {% if is_admin %}
         <a href="{{ url_for('admin') }}">Admin</a>
         <a href="{{ url_for('logout') }}">Odjava</a>

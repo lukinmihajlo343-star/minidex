@@ -1,31 +1,52 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="hero">
-  <div>
-    <p class="eyebrow">IZABERI • PORUČI • PRIJAVI</p>
-    <h1>Vaša sledeća<br>omiljena porudžbina</h1>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> Izaberi • poruči • uživaj</p>
+      <h1>Male stvari.<br><em>Velika dobra.</em></h1>
+      <p class="hero-text">Pronađite nešto novo, jednostavno i praktično. Porudžbina se završava preko Vibera.</p>
+      <a class="hero-button" href="#katalog">Pogledaj ponudu <b>↓</b></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-circle"></div>
+      <div class="hero-box"></div>
+      <div class="hero-dot dot-one"></div>
+      <div class="hero-dot dot-two"></div>
+    </div>
   </div>
 </section>
-<section class="catalog">
+<section class="catalog-section" id="katalog">
+  <div class="catalog-heading">
+    <div>
+      <p class="eyebrow dark"><span></span> Izdvajamo</p>
+      <h2>Naša ponuda</h2>
+    </div>
+    <p>{{ products|length }} {% if products|length == 1 %}proizvod{% else %}proizvoda{% endif %}</p>
+  </div>
+  <div class="catalog">
   {% for product in products %}
   <article class="product-card">
     <a class="product-image" href="{{ url_for('product', product_id=product.id) }}">
       <img src="{{ url_for('static', filename='uploads/' + product.image) }}" alt="{{ product.name }}">
     </a>
     <div class="product-info">
-      <div>
-        <h2>{{ product.name }}</h2>
-        <p>{{ product.description }}</p>
+      <p class="product-type">Minidex izbor</p>
+      <h2>{{ product.name }}</h2>
+      <p class="product-description">{{ product.description }}</p>
+      <div class="product-bottom">
+        <strong>{{ "%.2f"|format(product.price) }} RSD</strong>
+        <a class="order-button" href="{{ url_for('product', product_id=product.id) }}" aria-label="Poruči {{ product.name }}">Poruči <span>↗</span></a>
       </div>
-      <strong>{{ "%.2f"|format(product.price) }} RSD</strong>
-      <a class="order-button" href="{{ url_for('product', product_id=product.id) }}">Poruči</a>
     </div>
   </article>
   {% else %}
   <div class="empty">
-    <h2>Još nema proizvoda</h2>
-    <p>Vlasnik može dodati proizvode u admin panelu.</p>
+    <div class="empty-mark">m.</div>
+    <h2>Nova ponuda stiže uskoro</h2>
+    <p>Administrativni panel je spreman za dodavanje prvih proizvoda.</p>
   </div>
   {% endfor %}
+  </div>
 </section>
 {% endblock %}
