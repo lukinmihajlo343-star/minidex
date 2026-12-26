@@ -7,7 +7,7 @@ Plava prodavnica sa admin panelom za dodavanje i brisanje proizvoda.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-ADMIN_PASSWORD="Mihajlo" .venv/bin/python app.py
+ADMIN_PASSWORD="izaberi-jaku-lozinku" .venv/bin/python app.py
 ```
 
 Sajt je na `http://localhost:5000`. Admin prijava je na `/admin/login`.

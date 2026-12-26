@@ -17,7 +17,7 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", secrets.token_hex(32))
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Mihajlo")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
 VIBER_NUMBER = "381615126342"
 
 
@@ -36,6 +36,8 @@ def close_db(_error=None):
 
 
 def init_db():
+    if not ADMIN_PASSWORD:
+        raise RuntimeError("Set the ADMIN_PASSWORD environment variable before starting Minidex.")
     db = get_db()
     db.executescript(
         """
